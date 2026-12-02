@@ -1,14 +1,18 @@
-# Blackjack - desktop application
+# Blackjack
 
-dated May 2023 and was created for university work. this desktop application follows the exact rules of actual blackjack.
+Created in May 2023 as a university project, this desktop application follows the rules of blackjack.
 
-you can test application on your machine by installing pygame using
+You can test the application on your machine by installing pygame-ce:
+
 ```
-pip install pygame
+pip install pygame-ce
 ```
-or run it via **.exe** file in _/dist_ directory.
 
-controls are simple and shows through every step. there are three main keys to control the flow:
+You can also run it using the **.exe** file in the _/dist_ directory.
+
+## Controls
+
+The controls are simple and explained throughout the game. Use these three keys to control the flow:
 
 **S** - stand to give the dealer turn to get their cards,
 
@@ -16,4 +20,4 @@ controls are simple and shows through every step. there are three main keys to c
 
 **R** - restart to start new game.
 
-![blackjack preview](https://github.com/trenter39/blackjack/blob/master/preview.png)
+![blackjack preview](./preview.png)

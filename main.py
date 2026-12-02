@@ -35,7 +35,7 @@ for suit in suits:
             card_images[f"{value}_{suit}"] = pygame.image.load(
                 get_resource_path(f"cards/{value}_{suit}.png"))
 
-# card_back = pygame.image.load(get_resource_path("cards/card_back.png")) # for historic purposes
+# card_back = pygame.image.load(get_resource_path("cards/card_back.png")) # deprecated
 table_pic = pygame.image.load(get_resource_path("table.png"))
 
 player_y = 410
@@ -45,6 +45,21 @@ def draw_text(text, font, color, x, y):
     text_surface = font.render(text, True, color)
     text_rect = text_surface.get_rect(center=(x,y))
     window.blit(text_surface, text_rect)
+
+def draw_status(game_over=False, outcome=""):
+    dealer_hand_value = calculate_hand_value(dealer_hand)
+    draw_text(f"Dealer Hand Value: {dealer_hand_value}", font, white, 683, 60)
+    draw_text(f"{dealer_hand_value}", fontValue, white, 200, 200)
+
+    player_hand_value = calculate_hand_value(player_hand)
+    draw_text(f"Your Hand Value: {player_hand_value}", font, white, 683, 350)
+    draw_text(f"{player_hand_value}", fontValue, white, 200, 500)
+
+    if game_over:
+        draw_text(outcome, fontValue, violet, 1150, 350)
+        draw_text("Press R to play again!", font, white, 683, 650)
+    else:
+        draw_text("Choose an action: [H]it or [S]tand", font, white, 683, 650)
 
 def draw_cards(hand, y, count = None):
     spacing = 150
@@ -78,6 +93,7 @@ def animate_card_deal(card_image, start_pos, end_pos, animating_hand):
             draw_cards(player_hand, player_y)
             draw_cards(dealer_hand, dealer_y, len(dealer_hand) - 1)
         window.blit(card_image, (x,y))
+        draw_status()
         pygame.display.update()
         x += dx
         y += dy
@@ -181,22 +197,10 @@ def game_loop():
 
         window.blit(table_pic, (0, 0))
 
-        # window.blit(card_back, (450, 120)) # for historic purposes
+        # window.blit(card_back, (450, 120)) # deprecated
         draw_cards(dealer_hand, dealer_y)
-        dealer_hand_value = calculate_hand_value(dealer_hand)
-        draw_text(f"Dealer Hand Value: {dealer_hand_value}", font, white, 683, 60)
-        draw_text(f"{dealer_hand_value}", fontValue, white, 200, 200)
-
         draw_cards(player_hand, player_y)
-        player_hand_value = calculate_hand_value(player_hand)
-        draw_text(f"Your Hand Value: {player_hand_value}", font, white, 683, 350)
-        draw_text(f"{player_hand_value}", fontValue, white, 200, 500)
-
-        if game_over:
-            draw_text(outcome, fontValue, violet, 1150, 350)
-            draw_text("Press R to play again!", font, white, 683, 650)
-        else:
-            draw_text("Choose an action: [H]it or [S]tand", font, white, 683, 650)
+        draw_status(game_over, outcome)
 
         pygame.display.update()
 
